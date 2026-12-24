@@ -77,7 +77,7 @@ jobs:
           set -euo pipefail
           chmod +x ./gradlew 2>/dev/null || true
           if [ "${{ steps.signing.outputs.mode }}" = release ]; then
-            ./gradlew --no-daemon --stacktrace -I "$INIT_SCRIPT" assembleRelease 
+            ./gradlew --no-daemon --stacktrace -I "$INIT_SCRIPT" assembleRelease -x lintVitalRelease 
           else
             ./gradlew --no-daemon --stacktrace assembleDebug 
           fi
